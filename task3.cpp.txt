@@ -1,0 +1,158 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+class Book {
+    string name;
+    string author;
+    int pages;
+public:
+    Book(string n, string a, int p) : name(n), author(a), pages(p) {}
+    void display() {
+        cout << "Name = " << name << endl;
+        cout << "Author = " << author << endl;
+        cout << "Pages = " << pages << endl;
+    }
+    int getPages() { return pages; }
+    string getName() { return name; }
+    Book(const Book& obj) {
+        author = obj.author;
+        name = obj.name;
+        pages = obj.pages;
+    }
+};
+
+class Newspaper {
+    string name;
+    string date;
+    string edition;
+public:
+    Newspaper(string n, string d, string e) :name(n), date(d), edition(e) {}
+    void display() {
+        cout << "Name = " << name << endl;
+        cout << "Date = " << date << endl;
+        cout << "Edition = " << edition << endl;
+    }
+    string getEdition() { return edition; }
+    string getName() { return name; }
+};
+
+class Library {
+    vector<Book> B;
+    vector<Newspaper> N;
+public:
+    void addBook(const Book& b) {
+        B.push_back(b);
+    }
+    void addNewspaper(const Newspaper& n) {
+        N.push_back(n);
+    }
+    void displayCollection() {
+        int bookSize = B.size();
+        int npSize = N.size();
+        for (int i = 0; i < bookSize; i++) {
+            cout << "------------------------------------------------------" << endl;
+            B[i].display();
+        }
+        for (int i = 0; i < npSize; i++) {
+            cout << "------------------------------------------------------" << endl;
+            N[i].display();
+        }
+    }
+    void sortBooksByPages() {
+        int size = B.size();
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size - i - 1; j++) {
+                if (B[j].getPages() > B[j + 1].getPages()) {
+                    Book temp = B[j];
+                    B[j] = B[j + 1];
+                    B[j + 1] = temp;
+                }
+            }
+        }
+    }
+    void sortNewspapersByEdition() {
+        int size = N.size();
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size - i - 1; j++) {
+                if (N[j].getEdition() != "Morning Edition" && N[j + 1].getEdition() == "Morning Edition") {
+                    Newspaper temp = N[j];
+                    N[j] = N[j + 1];
+                    N[j + 1] = temp;
+                }
+            }
+        }
+    }
+    Book* searchBookByTitle(string n) {
+        int s = B.size();
+        for (int i = 0; i < s; i++) {
+            if (n == B[i].getName()) {
+                return &B[i];
+            }
+        }
+        return nullptr;
+    }
+    Newspaper* searchNewspaperByName(string n) {
+        int s = N.size();
+        for (int i = 0; i < s; i++) {
+            if (n == N[i].getName()) {
+                return &N[i];
+            }
+        }
+        return nullptr;
+    }
+};
+
+
+int main() {
+    // Create book objects
+    Book book1("The Catcher in the Rye", "J.D. Salinger", 367);
+    Book book2("To Kill a Mockingbird", "Harper Lee", 324);
+
+    // Create newspaper objects
+    Newspaper newspaper1("Washington Post", "2024-10-13", "Weekend Edition");
+    Newspaper newspaper2("The Times", "2024-10-12", "Morning Edition");
+
+    // Create a library object
+    Library library;
+
+    // Add books and newspapers to the library
+    library.addBook(book1);
+    library.addBook(book2);
+    library.addNewspaper(newspaper1);
+    library.addNewspaper(newspaper2);
+
+    // Display the entire collection
+    cout << "Before Sorting:\n";
+    library.displayCollection();
+
+    // Sort books by pages and newspapers by edition
+    library.sortBooksByPages();
+    library.sortNewspapersByEdition();
+
+    cout << "\nAfter Sorting:\n";
+    library.displayCollection();
+
+    // Search for a book by title
+    Book* foundBook = library.searchBookByTitle("The Catcher in the Rye");
+    if (foundBook) {
+        cout << "\nFound Book:\n";
+        foundBook->display();
+    }
+    else {
+        cout << "\nBook not found.\n";
+    }
+
+    // Search for a newspaper by name
+    Newspaper* foundNewspaper = library.searchNewspaperByName("The Times");
+    if (foundNewspaper) {
+        cout << "\nFound Newspaper:\n";
+        foundNewspaper->display();
+    }
+    else {
+        cout << "\nNewspaper not found.\n";
+    }
+
+    return 0;
+
+}

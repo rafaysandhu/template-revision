@@ -1,0 +1,36 @@
+#include<iostream>
+using namespace std;
+class course {
+public:
+	virtual void duration() = 0;
+};
+class onlinecourse :public course {
+	int weeks;
+	int hoursperweek;
+public:
+	onlinecourse(int w,int h):weeks(w),hoursperweek(h){}
+	void duration() override{
+		cout << "duration of online classes =" << weeks * hoursperweek << endl;
+}
+};
+class offcourse :public course {
+	int months;
+	int hoursperday;
+public:
+	offcourse(int m,int h):months(m),hoursperday(h){}
+	void duration() override {
+		cout << "duration of offline classes =" << months * hoursperday<< endl;
+	}
+};
+int main() {
+	onlinecourse on(5,7);
+	offcourse of(3,5);
+	course*c = &on;
+	c->duration();
+	course* c1 = &of;
+	c1->duration();
+
+
+}
+
+

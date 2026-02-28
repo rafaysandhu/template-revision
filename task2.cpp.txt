@@ -1,0 +1,34 @@
+#include<iostream>
+using namespace std;
+class Employee {
+public:
+	virtual void calculatesalary() = 0;
+
+};
+class Fulltimeemployee :public Employee {
+	float salary;
+public:
+	Fulltimeemployee(float sal):salary(sal){}
+	void calculatesalary()override {
+		cout << "salary of this Employee =" << salary << endl;
+	}
+};
+class Parttimeemployee :public Employee {
+	int hours;
+	int hourlyrate;
+public:
+	Parttimeemployee(int h,int r):hours(h),hourlyrate(r){}
+	void calculatesalary()override {
+		cout << "salary of this Employee =" << hours*hourlyrate << endl;
+	}
+};
+int main() {
+	Employee* E;
+	Fulltimeemployee Fe(34000);
+	Parttimeemployee Pe(600, 24);
+	E = &Fe;
+	E->calculatesalary();
+	Employee* E2;
+	E2 = &Pe;
+	E2->calculatesalary();
+}
